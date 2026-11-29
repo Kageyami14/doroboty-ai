@@ -7,7 +7,6 @@ import { BackLink } from "@/components/back-link";
 import { ResponsivePanel } from "@/components/responsive-panel";
 import { SalaryFact } from "@/features/jobs/salary-fact";
 import { functionLabels } from "@/features/jobs/presentation";
-import peopleArt from "../../../docs/design-system/agent-kit/assets/people.png";
 import { CompanyLogo } from "@/features/jobs/company-logo";
 import { JobCard } from "@/features/jobs/job-card";
 import { JobFiltersForm } from "@/features/jobs/job-filters";
@@ -166,11 +165,6 @@ export function JobsPage() {
                 Znajdź rolę, w której zrobisz coś dobrego.
               </p>
             </div>
-            <img
-              className="pp-people-art"
-              src={peopleArt}
-              alt="Dwie osoby pracujące razem z laptopem"
-            />
           </div>
           <form
             key={`${filters.query ?? ""}:${filters.location ?? ""}`}
@@ -223,11 +217,17 @@ export function JobsPage() {
               <button
                 key={key}
                 className={cn("pp-category-tab", (filters.category ?? "") === key && "pp-selected")}
+                data-category={key || undefined}
                 aria-pressed={(filters.category ?? "") === key}
                 onClick={() => change("category", key)}
               >
                 <span>
-                  <b>{label}</b>
+                  <b
+                    className={key ? "category-label" : undefined}
+                    data-category={key || undefined}
+                  >
+                    {label}
+                  </b>
                   <small>{description}</small>
                 </span>
                 <span className="pp-category-count">
@@ -372,7 +372,9 @@ export function JobPage() {
                 Opublikowano {new Intl.DateTimeFormat("pl-PL").format(new Date(job.publishedAt))}
               </p>
             </div>
-            <span className="pp-offer-category">{categoryLabels[job.category]}</span>
+            <span className="pp-offer-category category-label" data-category={job.category}>
+              {categoryLabels[job.category]}
+            </span>
           </div>
           <h1>{job.title}</h1>
           <div className="pp-offer-key-facts">
@@ -480,7 +482,6 @@ export function JobPage() {
                 Oferty tej firmy <ArrowRight />
               </Link>
             </div>
-            <img src={peopleArt} alt="" />
           </div>
         </section>
       </div>
@@ -514,7 +515,7 @@ export function CompanyPage() {
       <div className="grid gap-8 pb-12 shadow-[var(--gui-divider-bottom-shadow)] lg:grid-cols-[1fr_320px]">
         <div>
           <CompanyLogo company={company} size="large" />
-          <h1 className="mt-3 text-4xl font-semibold tracking-[var(--gui-tracking-s)] sm:text-5xl">
+          <h1 className="mt-3 text-4xl font-[590] tracking-[var(--gui-tracking-s)] sm:text-5xl">
             {company.name}
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed">{company.summary}</p>
@@ -526,20 +527,20 @@ export function CompanyPage() {
           <div className="flex gap-2">
             <MapPin className="size-5" />
             <div>
-              <dt className="font-medium">Lokalizacja</dt>
+              <dt className="font-[510]">Lokalizacja</dt>
               <dd className="mt-1 text-muted-foreground">{company.location}</dd>
             </div>
           </div>
           <div className="mt-5 flex gap-2">
             <Users className="size-5" />
             <div>
-              <dt className="font-medium">Wielkość</dt>
+              <dt className="font-[510]">Wielkość</dt>
               <dd className="mt-1 text-muted-foreground">{company.sizeLabel}</dd>
             </div>
           </div>
           {/^https?:\/\//i.test(company.websiteUrl) && (
             <a
-              className="mt-6 inline-flex items-center gap-2 font-medium text-[var(--gui-link)] hover:underline"
+              className="mt-6 inline-flex items-center gap-2 font-[510] text-[var(--gui-link)] hover:underline"
               href={company.websiteUrl}
               target="_blank"
               rel="noreferrer"
@@ -550,7 +551,7 @@ export function CompanyPage() {
         </dl>
       </div>
       <section className="py-12">
-        <h2 className="text-2xl font-semibold">Otwarte role</h2>
+        <h2 className="text-2xl font-[590]">Otwarte role</h2>
         {jobs.length > 0 ? (
           <div className="mt-7 pp-job-list">
             {jobs.map((job) => (

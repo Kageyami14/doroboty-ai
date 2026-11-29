@@ -21,7 +21,7 @@ export function JobDescription({
           return (
             <h3
               key={index}
-              className="pt-[var(--gui-space-xs)] font-ui text-lg font-semibold text-foreground"
+              className="pt-[var(--gui-space-xs)] font-ui text-lg font-[590] text-foreground"
             >
               {block.text}
             </h3>

@@ -100,7 +100,7 @@ function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) 
     <SelectPrimitive.GroupLabel
       data-slot="select-label"
       className={cn(
-        "px-[var(--gui-space-xs)] py-[var(--gui-space-xxs)] text-[length:var(--gui-text-xxs)] leading-[var(--gui-leading-xxs)] font-medium tracking-[var(--gui-tracking-xl)] text-[var(--gui-text-muted-accessible)]",
+        "px-[var(--gui-space-xs)] py-[var(--gui-space-xxs)] text-[length:var(--gui-text-xxs)] leading-[var(--gui-leading-xxs)] font-[510] tracking-[var(--gui-tracking-xl)] text-[var(--gui-text-muted-accessible)]",
         className,
       )}
       {...props}

@@ -137,10 +137,12 @@ test("published job → saved offer/draft → submitted application → employer
   await page.reload();
   await page.getByRole("link", { name: "Product Designer do automatyzacji", exact: true }).click();
   const candidateUrl = page.url();
-  await expect(page.getByText("Match Score: 84%", { exact: true })).toBeVisible();
+  await expect(page.locator(".match-score", { hasText: "84" })).toBeVisible();
   await choose(page, "Karolina Wiśniewska");
   await page.getByRole("link", { name: "Kandydaci", exact: true }).click();
-  await page.getByRole("link", { name: "Anna Kowalska", exact: true }).click();
+  await page.getByRole("button", { name: /Product Designer do automatyzacji/ }).click();
+  await page.getByRole("button", { name: /Anna Kowalska/ }).click();
+  await page.getByRole("link", { name: "Otwórz kartę", exact: true }).click();
   await page
     .getByLabel("Notatka rekrutacyjna (widoczna pracodawcy)")
     .fill("Notatka pracodawcy — tylko panel firmy.");
@@ -163,7 +165,7 @@ test("published job → saved offer/draft → submitted application → employer
 test("another company cannot see or change a candidate application", async ({ page }) => {
   await choose(page, "Tomasz Zieliński");
   await page.goto("/#/app/kandydaci");
-  await expect(page.getByRole("link", { name: "Marek Nowak", exact: true })).toHaveCount(0);
+  await expect(page.getByText("Marek Nowak")).toHaveCount(0);
   await page.goto("/#/app/kandydaci/application-example");
   await expect(page.getByRole("heading", { name: "Nie znaleziono strony" })).toBeVisible();
 });
@@ -272,7 +274,7 @@ test("map, hash deep links and unknown records work without external requests", 
   await page.goto("/#/oferty/missing");
   await expect(page.getByRole("heading", { name: "Nie znaleziono strony" })).toBeVisible();
 });
-test("mobile navigation, light-only appearance and keyboard person selection", async ({ page }) => {
+test("mobile navigation, dark-only appearance and keyboard person selection", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/#/auth/sign-in");
   const anna = page.getByRole("button", { name: "Wejdź jako Anna Kowalska", exact: true });
@@ -289,7 +291,7 @@ test("mobile navigation, light-only appearance and keyboard person selection", a
   await page.reload();
   await expect(page.getByRole("combobox", { name: "Motyw" })).toHaveCount(0);
   await expect(page.locator("html")).not.toHaveClass(/dark/);
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(244, 244, 240)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(8, 9, 10)");
   await page.screenshot({ path: "artifacts/settings-mobile-light.png", fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
@@ -390,6 +392,11 @@ for (const width of [1440, 375]) {
     ).toBe(true);
     await answer.focus();
     await page.keyboard.press("Tab");
+    // The optional, collapsed contribution disclosure sits between the answer and consent.
+    await expect(
+      page.locator("summary", { hasText: "Opisz swój wkład (opcjonalnie)" }),
+    ).toBeFocused();
+    await page.keyboard.press("Tab");
     await expect(page.getByRole("checkbox")).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(page.getByRole("button", { name: "Wyślij aplikację", exact: true })).toBeFocused();
@@ -397,9 +404,7 @@ for (const width of [1440, 375]) {
     await expect(page.getByRole("button", { name: "Zapisz szkic", exact: true })).toBeFocused();
     const editedAnswer = "Moja poprawiona odpowiedź opisuje doświadczenie potrzebne w tej roli.";
     await answer.fill(editedAnswer);
-    await page.keyboard.press("Tab");
-    await page.keyboard.press("Tab");
-    await page.keyboard.press("Tab");
+    for (let i = 0; i < 4; i++) await page.keyboard.press("Tab");
     await page.keyboard.press("Enter");
     await expect(page.getByRole("status")).toHaveText("Szkic został zapisany.");
     expect(
@@ -418,6 +423,7 @@ for (const width of [1440, 375]) {
       fullPage: true,
     });
     await answer.focus();
+    await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
     await page.keyboard.press("Space");
     await page.keyboard.press("Tab");
@@ -458,7 +464,7 @@ test("legacy dark preference keeps scenario data and renders the light interface
     "Zachowaj mój profil",
   );
   await expect(page.locator("html")).not.toHaveClass(/dark/);
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(244, 244, 240)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(8, 9, 10)");
   await page.getByRole("button", { name: "Zapisz profil", exact: true }).click();
   expect(
     await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).theme, STORAGE_KEY),
@@ -576,34 +582,30 @@ test("desktop reset synchronizes search, category and facets with the URL", asyn
   );
 });
 
-test("canonical marketplace typography and search geometry match Poster People breakpoints", async ({
-  page,
-}) => {
-  for (const [width, title, card] of [
-    [1280, "72px", "28px"],
-    [1100, "58px", "26px"],
-    [850, "52px", "28px"],
-    [390, "43px", "26px"],
+test("marketplace typography and search geometry follow Precyzja tokens", async ({ page }) => {
+  for (const [width, card] of [
+    [1280, "20px"],
+    [1100, "17px"],
+    [850, "17px"],
+    [390, "17px"],
   ] as const) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/#/oferty");
-    await expect(page.locator(".pp-intro-copy h1")).toHaveCSS("font-size", title);
+    const title = page.locator(".pp-intro-copy h1");
+    await expect(title).toHaveCSS("font-weight", "510");
+    await expect(title).toHaveCSS("font-family", /Inter/);
+    await expect(page.locator(".pp-intro-copy h1 span")).toHaveCSS("color", "rgb(138, 143, 152)");
     await expect(page.locator(".pp-job-title").first()).toHaveCSS("font-size", card);
     await expect(page.getByRole("textbox", { name: "Szukaj ofert", exact: true })).toBeVisible();
     if (width === 1280) {
       expect((await page.locator(".pp-search-form").boundingBox())!.width).toBe(1200);
       await expect(page.locator(".pp-salary-tag").first()).toHaveCSS("font-size", "15px");
     }
-  }
-  for (const [width, title, salary] of [
-    [1280, "64px", "24px"],
-    [850, "46px", "20px"],
-    [390, "47px", "25px"],
-  ] as const) {
-    await page.setViewportSize({ width, height: 900 });
     await page.goto("/#/oferty/ai-product-manager");
-    await expect(page.locator(".pp-offer-hero h1")).toHaveCSS("font-size", title);
-    await expect(page.locator(".pp-offer-pay .pp-salary-tag")).toHaveCSS("font-size", salary);
+    await expect(page.locator(".pp-offer-hero h1")).toHaveCSS("font-weight", "510");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
   }
 });
 
@@ -648,39 +650,26 @@ for (const width of [1280, 390])
     await expect(page.getByRole("textbox", { name: "Szukaj ofert", exact: true })).toHaveValue("");
   });
 
-test("homepage surfaces and marketplace action type roles match the shared reference", async ({
-  page,
-}) => {
+test("homepage surfaces and marketplace actions follow Precyzja roles", async ({ page }) => {
   await page.goto("/#/");
   const cards = page.locator("main article.prototype-panel");
   await expect(cards).toHaveCount(3);
   for (const card of await cards.all()) {
-    await expect(card).toHaveCSS("border-radius", "24px");
-    await expect(card).toHaveCSS("box-shadow", /rgb\(24, 24, 24\).*1px inset/);
+    await expect(card).toHaveCSS("border-radius", "12px");
+    await expect(card).toHaveCSS("background-color", "rgb(15, 16, 17)");
+    await expect(card).toHaveCSS("box-shadow", /rgba\(255, 255, 255, 0\.08\).*inset/);
   }
-  for (const [width, searchSize, offerSize, payLine] of [
-    [1280, "14px", "14px", "34.8px"],
-    [1100, "14px", "13px", "31.9px"],
-    [850, "12px", "12px", "29px"],
-    [700, "12px", "14px", "36.25px"],
-    [600, "12px", "14px", "33.75px"],
-    [390, "12px", "14px", "33.75px"],
-  ] as const) {
+  for (const width of [1280, 850, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/#/oferty");
     const search = page.getByRole("button", { name: "Szukaj", exact: true });
-    await expect(search).toHaveCSS("font-size", searchSize);
-    await expect(search).toHaveCSS("font-weight", "600");
-    await expect(search).toHaveCSS("letter-spacing", "normal");
-    await expect(search).toHaveCSS("line-height", `${parseInt(searchSize) * 1.5}px`);
-    await expect(search).toHaveCSS("border-top-width", "1px");
-    await expect(search).toHaveCSS("box-shadow", "none");
+    await expect(search).toHaveCSS("font-weight", "510");
+    await expect(search).toHaveCSS("background-color", "rgb(229, 229, 230)");
     await page.goto("/#/oferty/ai-product-manager");
     const action = page.locator(".pp-offer-actions a").first();
-    await expect(action).toHaveCSS("font-size", offerSize);
-    await expect(action).toHaveCSS("font-weight", "600");
-    await expect(action).toHaveCSS("line-height", `${parseInt(offerSize) * 1.5}px`);
-    await expect(page.locator(".pp-offer-pay .pp-salary-tag")).toHaveCSS("line-height", payLine);
+    await expect(action).toHaveCSS("font-weight", "510");
+    await expect(action).toHaveCSS("background-color", "rgb(229, 229, 230)");
+    await expect(action).toHaveCSS("color", "rgb(8, 9, 10)");
   }
 });
 
@@ -690,9 +679,7 @@ test("process sheet keeps notes across keyboard tabs and saves stage history wit
   await choose(page, "Karolina Wiśniewska");
   await page.goto("/#/app/kandydaci/application-example");
   const note = page.getByLabel("Notatka rekrutacyjna (widoczna pracodawcy)");
-  await expect(
-    page.locator(".record-meta").getByText("Match Score: 72%", { exact: true }),
-  ).toBeVisible();
+  await expect(page.locator(".record-meta .match-score", { hasText: "72" })).toBeVisible();
   await expect(page.getByText("Wynik przykładowy", { exact: true })).toHaveCount(0);
   await expect(page.locator("iframe[title='Podgląd CV (PDF)']")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Pobierz CV (PDF)", exact: true })).toHaveCount(0);
@@ -921,7 +908,7 @@ test("candidate record shares snapshot tabs while excluding employer notes and m
   await expect(
     page.getByRole("heading", { level: 1, name: record.jobTitle, exact: true }),
   ).toBeVisible();
-  await expect(page.locator(".record-meta")).toContainText("Match Score: 72%");
+  await expect(page.locator(".record-meta .match-score", { hasText: "72" })).toBeVisible();
   await expect(page.locator("main")).not.toContainText(record.events[1].note);
   await expect(page.locator("main")).not.toContainText(record.sourceNotes);
   await expect(page.locator("main")).not.toContainText(record.generatedAnswer);
@@ -994,4 +981,98 @@ test("candidate snapshot supports custom CV and long content at desktop and mobi
   await expect(page.getByRole("tabpanel", { name: "Odpowiedź", exact: true })).toContainText(
     record.answer,
   );
+});
+
+test("optional contribution questions feed the recruiter grouping", async ({ page }) => {
+  await choose(page, "Anna Kowalska");
+  await page.goto("/#/aplikuj/ai-operations-specialist");
+  const form = page.locator("main form");
+  await page
+    .getByLabel("Dlaczego pasujesz do tej roli?")
+    .fill("W zespole obsługi zmieniłam przygotowanie odpowiedzi dla klientów.");
+  const disclosure = page.locator("summary", { hasText: "Opisz swój wkład (opcjonalnie)" });
+  await expect(disclosure).toBeVisible();
+  await expect(form.getByRole("textbox")).toHaveCount(1);
+  await disclosure.focus();
+  await page.keyboard.press("Enter");
+  const material = page.getByLabel("Jaki przykład tej pracy możesz pokazać?");
+  await expect(material).toBeVisible();
+  await material.fill("Notatka przed i po zmianie, bez danych klientów.");
+  await expect(page.getByRole("heading", { name: "Tak firma zobaczy Twój wkład" })).toBeVisible();
+  let results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+  expect(results.violations).toEqual([]);
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Wyślij aplikację", exact: true }).click();
+  await expect(page.getByText("Aplikacja została wysłana.", { exact: false })).toBeVisible();
+
+  await choose(page, "Karolina Wiśniewska");
+  await page.goto("/#/app/kandydaci");
+  const start = page.getByRole("region", { name: /Zacznij od tych osób/ });
+  const rest = page.getByRole("region", { name: /Pozostałe zgłoszenia/ });
+  await expect(start.getByRole("button", { name: /Bartłomiej Zając/ })).toBeVisible();
+  await expect(rest.getByRole("button", { name: /Natalia Mazur/ })).toBeVisible();
+  await page.getByRole("button", { name: /AI Operations Specialist/ }).click();
+  await expect(start.getByRole("button", { name: /Anna Kowalska/ })).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("pominię");
+  results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+  expect(results.violations).toEqual([]);
+  await start.getByRole("button", { name: /Anna Kowalska/ }).click();
+  const panel = page.getByRole("complementary", { name: "Anna Kowalska" });
+  await expect(panel.getByRole("heading", { name: "Zacznij od tej osoby" })).toBeVisible();
+  await panel.getByRole("button", { name: "Zaproś na rozmowę", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText("Zaproszenie na rozmowę");
+  await expect(page.getByRole("button", { name: /Zaproszeni 1/ })).toBeVisible();
+  await panel.getByRole("link", { name: "Otwórz kartę", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Wkład kandydata" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Zacznij od tej osoby" })).toBeVisible();
+  await expect(page.locator(".record-stage")).toHaveText("Zaproszenie na rozmowę");
+
+  await choose(page, "Anna Kowalska");
+  await page.goto("/#/aplikuj/ai-product-manager");
+  await page
+    .getByLabel("Dlaczego pasujesz do tej roli?")
+    .fill("Prowadziłam rozwój narzędzi dla zespołów operacyjnych i wdrożenie asystenta.");
+  await page.locator("summary", { hasText: "Opisz swój wkład (opcjonalnie)" }).click();
+  await expect(page.getByLabel("Jaki przykład tej pracy możesz pokazać?")).toHaveValue(
+    "Notatka przed i po zmianie, bez danych klientów.",
+  );
+  await expect(
+    page.getByLabel("Jaką decyzję lub kompromis udało się dzięki Twojej pracy przeprowadzić?"),
+  ).toBeVisible();
+});
+
+test("unexpected render error shows a recovery screen instead of a blank page", async ({
+  page,
+}) => {
+  const logged: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") logged.push(message.text());
+  });
+  await page.addInitScript(() => {
+    // `format` is an accessor on Intl.DateTimeFormat.prototype; redefine it to fail on render.
+    Object.defineProperty(Intl.DateTimeFormat.prototype, "format", {
+      configurable: true,
+      get() {
+        throw new Error("prywatny tekst testowy");
+      },
+    });
+  });
+  await page.goto("/#/oferty");
+  await expect(page.getByRole("heading", { name: "Coś poszło nie tak" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Odśwież stronę" })).toBeVisible();
+  await page.screenshot({ path: "artifacts/app-error-desktop.png", fullPage: true });
+  expect(logged.some((text) => text.includes("Nieoczekiwany błąd aplikacji (Error)"))).toBe(true);
+  expect(logged.filter((text) => text.includes("[DoRoboty.ai]")).join("\n")).not.toContain(
+    "prywatny tekst testowy",
+  );
+  await page.getByRole("link", { name: "Ustawienia danych" }).click();
+  await expect(page.getByRole("heading", { name: "Ustawienia prototypu" })).toBeVisible();
+  await expect(
+    page.getByText("napisz w wątku prototypu na Circle", { exact: false }),
+  ).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#/oferty");
+  await expect(page.getByRole("heading", { name: "Coś poszło nie tak" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: "artifacts/app-error-mobile.png", fullPage: true });
 });

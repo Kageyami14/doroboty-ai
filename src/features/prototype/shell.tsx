@@ -207,7 +207,7 @@ export function Shell() {
           <header className="bg-background/95 shadow-[var(--gui-divider-bottom-shadow)] backdrop-blur supports-[backdrop-filter]:bg-background/80">
             <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-5 lg:px-8">
               <Link
-                className="flex items-center gap-2.5 text-base font-semibold tracking-[var(--gui-tracking-s)]"
+                className="flex items-center gap-2.5 text-base font-[590] tracking-[var(--gui-tracking-s)]"
                 to="/"
                 aria-label="DoRoboty.ai — strona główna"
               >
@@ -218,7 +218,7 @@ export function Shell() {
                 {navigation.map((item) => (
                   <Link
                     key={item.to}
-                    className="hidden text-sm font-medium text-muted-foreground transition-colors hover:text-foreground md:inline"
+                    className="hidden text-sm font-[510] text-muted-foreground transition-colors hover:text-foreground md:inline"
                     to={item.to}
                   >
                     {item.label}
@@ -229,13 +229,13 @@ export function Shell() {
                     {person.role === "candidate" && (
                       <>
                         <Link
-                          className="hidden text-sm font-medium text-muted-foreground md:inline"
+                          className="hidden text-sm font-[510] text-muted-foreground md:inline"
                           to="/app/aplikacje"
                         >
                           Aplikacje
                         </Link>
                         <Link
-                          className="hidden text-sm font-medium text-muted-foreground md:inline"
+                          className="hidden text-sm font-[510] text-muted-foreground md:inline"
                           to="/app/profil"
                         >
                           Profil
@@ -246,7 +246,7 @@ export function Shell() {
                       to="/app"
                       className={cn(
                         buttonVariants({ variant: "outline", size: "lg" }),
-                        "text-sm font-medium max-sm:min-h-10 max-sm:px-[var(--gui-space-xs)] max-sm:text-sm",
+                        "text-sm font-[510] max-sm:min-h-10 max-sm:px-[var(--gui-space-xs)] max-sm:text-sm",
                       )}
                     >
                       Moje konto
@@ -269,7 +269,7 @@ export function Shell() {
                       to="/auth/sign-in?audience=candidate"
                       className={cn(
                         buttonVariants({ variant: "outline", size: "lg" }),
-                        "text-sm font-medium max-sm:min-h-10 max-sm:px-[var(--gui-space-xs)] max-sm:text-sm",
+                        "text-sm font-[510] max-sm:min-h-10 max-sm:px-[var(--gui-space-xs)] max-sm:text-sm",
                       )}
                     >
                       Wybierz osobę
@@ -285,7 +285,7 @@ export function Shell() {
           <footer className="bg-muted/40 text-foreground shadow-[var(--gui-divider-top-shadow)]">
             <div className="mx-auto grid max-w-[1360px] gap-10 px-5 py-12 sm:grid-cols-2 lg:px-8">
               <div>
-                <p className="text-base font-semibold">DoRoboty.ai</p>
+                <p className="text-base font-[590]">DoRoboty.ai</p>
                 <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">
                   Praca dla ludzi, którzy potrafią z AI zbudować coś wartościowego — nie tylko
                   wpisać je do CV.

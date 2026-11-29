@@ -1,5 +1,7 @@
 # GUI — DoRoboty.ai Poster People
 
+**Visual direction of this fork:** Precyzja AI-native (dark), decided by Jan on 17 Nov 2026 — read [docs/design-system/PRECISION.md](docs/design-system/PRECISION.md) before UI work. The Poster People kit below is kept as an immutable reference and its checks still run, but it is no longer the visual target of this fork.
+
 The required visual direction for new and changed screens is the accepted **Poster People** design system. The project instructions are [docs/design-system/README.md](docs/design-system/README.md). Read them before UI work; they define how the standalone reference is adapted to this React/TypeScript/Vite application. The previous theme reference tree and skill requirements have been removed.
 
 ## Read and preview

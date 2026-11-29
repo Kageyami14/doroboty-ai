@@ -16,6 +16,8 @@ import { CvAttachment } from "./cv-attachment";
 import { MatchScore } from "./match-score";
 import { RecruitingApplication } from "./recruiting-application";
 import { CandidateApplication } from "./candidate-application";
+import { ContributionQuestions } from "./contribution-questions";
+import { type ContributionAnswers, type ContributionElement } from "./contribution";
 
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -239,6 +241,17 @@ export function ApplyPage() {
   const notes = draft?.notes ?? "";
   const generated = draft?.generated ?? "";
   const [answer, setAnswer] = useState(draft?.answer ?? "");
+  const [contribution, setContribution] = useState<ContributionAnswers>(
+    () => draft?.contribution ?? person.contributionAnswers ?? {},
+  );
+  const [fromProfile] = useState<ReadonlySet<ContributionElement>>(
+    () =>
+      new Set(
+        draft?.contribution
+          ? []
+          : (Object.keys(person.contributionAnswers ?? {}) as ContributionElement[]),
+      ),
+  );
   const [consent, setConsent] = useState(false);
   const [message, setMessage] = useState("");
   const [attempted, setAttempted] = useState(false);
@@ -281,7 +294,7 @@ export function ApplyPage() {
       document.getElementById("application-consent")?.focus();
       return;
     }
-    if (run({ type: "submit", jobId: job!.id, notes, generated, answer, consent })) {
+    if (run({ type: "submit", jobId: job!.id, notes, generated, answer, consent, contribution })) {
       submittedOnce.current = true;
       setSubmitted(true);
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -352,6 +365,19 @@ export function ApplyPage() {
                 : `Minimum ${MIN_APPLICATION_ANSWER_LENGTH} znaków. Obecnie: ${answerLength}.`}
             </p>
           </section>
+          {answerLength >= MIN_APPLICATION_ANSWER_LENGTH && (
+            <ContributionQuestions
+              answer={answer}
+              category={job.category}
+              values={contribution}
+              fromProfile={fromProfile}
+              disabled={submitted}
+              onChange={(element, value) => {
+                setContribution((current) => ({ ...current, [element]: value }));
+                setConsent(false);
+              }}
+            />
+          )}
           <div className="application-form-section application-submit">
             <label className="application-consent">
               <Checkbox
@@ -387,7 +413,7 @@ export function ApplyPage() {
                 disabled={submitted}
                 variant="outline"
                 onClick={() => {
-                  if (run({ type: "draft", jobId: job.id, notes, generated, answer }))
+                  if (run({ type: "draft", jobId: job.id, notes, generated, answer, contribution }))
                     setMessage("Szkic został zapisany.");
                 }}
               >
@@ -410,27 +436,25 @@ export function ApplyPage() {
     </section>
   );
 }
-export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
+export function ApplicationsPage() {
   const { state } = usePrototype();
   const person = currentPerson(state)!;
   const [query, setQuery] = useState("");
   const [params] = useSearchParams();
   const applications = state.applications.filter(
     (x) =>
-      (employer ? x.companyId === person.companyId : x.candidateId === person.id) &&
-      `${x.candidateName} ${x.jobTitle}`
-        .toLocaleLowerCase("pl")
-        .includes(query.toLocaleLowerCase("pl")),
+      x.candidateId === person.id &&
+      x.jobTitle.toLocaleLowerCase("pl").includes(query.toLocaleLowerCase("pl")),
   );
   return (
     <>
-      <PageTitle>{employer ? "Kandydaci" : "Moje aplikacje"}</PageTitle>
+      <PageTitle>Moje aplikacje</PageTitle>
       {params.has("wyslano") && (
         <Notice>
           <CheckCircle2 className="inline size-5" /> Aplikacja została wysłana.
         </Notice>
       )}
-      <Field label={employer ? "Szukaj kandydata lub oferty" : "Szukaj oferty"}>
+      <Field label="Szukaj oferty">
         <Input value={query} onChange={(e) => setQuery(e.target.value)} />
       </Field>
       <div className="mt-6 space-y-4">
@@ -440,21 +464,18 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <Link
-                    className="text-xl font-semibold text-[var(--gui-link)]"
-                    to={`${employer ? "/app/kandydaci" : "/app/aplikacje"}/${a.id}`}
+                    className="text-xl font-[590] text-[var(--gui-link)]"
+                    to={`/app/aplikacje/${a.id}`}
                   >
-                    {employer ? a.candidateName : a.jobTitle}
+                    {a.jobTitle}
                   </Link>
                   <p className="my-3 text-muted-foreground">
-                    {employer
-                      ? a.jobTitle
-                      : state.companies.find((x) => x.id === a.companyId)?.name}
+                    {state.companies.find((x) => x.id === a.companyId)?.name}
                   </p>
                   <p>{stageLabels[a.stage]}</p>
                 </div>
                 <MatchScore score={a.score} />
               </div>
-              {employer && <p className="mt-4 text-muted-foreground">{a.summary}</p>}
             </article>
           ))
         ) : (

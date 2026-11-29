@@ -39,7 +39,7 @@ export function EmployerJobs() {
               <div className="flex flex-wrap justify-between gap-4">
                 <div>
                   <Link
-                    className="text-xl font-semibold text-[var(--gui-link)]"
+                    className="text-xl font-[590] text-[var(--gui-link)]"
                     to={`/app/oferty/${job.id}`}
                   >
                     {job.title}

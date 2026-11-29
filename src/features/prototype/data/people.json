@@ -22,6 +22,39 @@
     "exampleSummary": "Doświadczenie w produktach B2B i automatyzacji obsługi. Podczas rozmowy warto doprecyzować zakres samodzielnych decyzji."
   },
   {
+    "id": "candidate-bartek",
+    "role": "candidate",
+    "name": "Bartłomiej Zając",
+    "headline": "AI Lead · priorytety i wdrożenia",
+    "bio": "Ustalam kolejność inicjatyw AI i zakres pierwszych wdrożeń.",
+    "location": "Wrocław",
+    "cv": "Bartłomiej Zając — AI Lead\n2023–2026: prowadzenie dwóch inicjatyw AI w firmie logistycznej. Uzgadnianie kryteriów i kolejności wdrożeń z właścicielami zespołów; budżet zatwierdzał sponsor.\n2019–2023: Product Owner w zespole operacji.",
+    "exampleScore": 85,
+    "exampleSummary": "Doświadczenie w ustalaniu priorytetów inicjatyw AI. Warto dopytać o mandat i współpracę ze sponsorem."
+  },
+  {
+    "id": "candidate-ola",
+    "role": "candidate",
+    "name": "Aleksandra Wrona",
+    "headline": "Specjalistka ds. procesów · AI w obsłudze klienta",
+    "bio": "Zmieniam procesy, z których ludzie naprawdę korzystają.",
+    "location": "Gdańsk",
+    "cv": "Aleksandra Wrona — specjalistka ds. procesów\n2022–2026: zmiana przygotowania odpowiedzi i kategoryzacji wiadomości w zespole obsługi klienta; zbieranie danych o użyciu i rozmowy z zespołem.\n2019–2022: konsultantka obsługi klienta.",
+    "exampleScore": 83,
+    "exampleSummary": "Doświadczenie we wdrażaniu zmian procesu w obsłudze klienta. Warto dopytać o skalę zmiany i sposób mierzenia użycia."
+  },
+  {
+    "id": "candidate-natalia",
+    "role": "candidate",
+    "name": "Natalia Mazur",
+    "headline": "Junior AI Developer · wyszukiwanie w dokumentach",
+    "bio": "Uczę się budować rozwiązania wyszukiwania i chcę rozwijać się technicznie.",
+    "location": "Poznań",
+    "cv": "Natalia Mazur — Junior AI Developer\n2024–2026: projekt wyszukiwania w dokumentach — demo, prezentacja i część promptów; pipeline przygotowywała inna osoba.\nKurs programowania w Pythonie.",
+    "exampleScore": 83,
+    "exampleSummary": "Doświadczenie przy projekcie wyszukiwania w dokumentach. Warto dopytać o własny zakres i to, czego chce się nauczyć."
+  },
+  {
     "id": "employer-brightlabs",
     "role": "employer",
     "companyId": "10000000-0000-4000-8000-000000000001",

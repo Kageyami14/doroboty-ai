@@ -5,6 +5,7 @@ import { RecordSheet } from "@/components/record-sheet";
 import { CvAttachment } from "./cv-attachment";
 import { MatchScore } from "./match-score";
 import { stageLabels, type Application, type Stage } from "./model";
+import { contributionElements, contributionLabels, contributionSignal } from "./contribution";
 
 type RecordEvent = { stage: Stage; at: string; note?: string };
 const dateFormat = new Intl.DateTimeFormat("pl-PL", {
@@ -24,7 +25,15 @@ export function ApplicationRecord({
 }: {
   application: Pick<
     Application,
-    "candidateId" | "candidateName" | "jobTitle" | "stage" | "answer" | "cv" | "score" | "summary"
+    | "candidateId"
+    | "candidateName"
+    | "jobTitle"
+    | "stage"
+    | "answer"
+    | "cv"
+    | "score"
+    | "summary"
+    | "contribution"
   >;
   companyName: string;
   audience: "candidate" | "employer";
@@ -37,6 +46,8 @@ export function ApplicationRecord({
   const title = candidate ? application.jobTitle : application.candidateName;
   const context = candidate ? application.candidateName : application.jobTitle;
   const submitted = history[0];
+  const answers = application.contribution?.answers ?? {};
+  const answered = contributionElements.filter((key) => answers[key]?.trim());
   return (
     <article className="recruiting-record">
       <header className="recruiting-header">
@@ -75,6 +86,21 @@ export function ApplicationRecord({
                 <>
                   <h3>Przesłana aplikacja</h3>
                   <p>{application.answer}</p>
+                  {answered.length > 0 && (
+                    <>
+                      <h3 className="contribution-heading">
+                        {candidate ? "Twój opis wkładu" : "Wkład kandydata"}
+                      </h3>
+                      <dl className="contribution-list">
+                        {answered.map((key) => (
+                          <div key={key}>
+                            <dt>{contributionLabels[key]}</dt>
+                            <dd>{answers[key]}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </>
+                  )}
                 </>
               ),
             },
@@ -110,6 +136,16 @@ export function ApplicationRecord({
               }))}
             />
           </section>
+          {!candidate && (
+            <section className="record-summary" aria-labelledby="start-heading">
+              <h2 id="start-heading">
+                {contributionSignal(application.answer, answers).group === "start"
+                  ? "Zacznij od tej osoby"
+                  : "Co sprawdzić w rozmowie"}
+              </h2>
+              <p>{contributionSignal(application.answer, answers).reason}</p>
+            </section>
+          )}
           <section className="record-summary" aria-labelledby="summary-heading">
             <h2 id="summary-heading">Podsumowanie</h2>
             <p>{application.summary}</p>

@@ -85,7 +85,7 @@ a {
   align-items: center;
   gap: var(--gui-space-xs);
   font-size: var(--gui-text-l);
-  font-weight: 600;
+  font-weight: 590;
   line-height: var(--gui-leading-l);
   letter-spacing: var(--gui-tracking-s);
   white-space: nowrap;
@@ -116,12 +116,12 @@ a {
   background: var(--card);
   box-shadow: var(--gui-edge-shadow);
   border-radius: var(--gui-radius-s);
-  font-weight: 600;
+  font-weight: 590;
 }
 .workspace-label strong {
   display: block;
   font-size: var(--gui-text-xs);
-  font-weight: 500;
+  font-weight: 510;
 }
 .workspace-label div > span {
   font-size: var(--gui-text-xxs);
@@ -145,14 +145,14 @@ a {
 .nav-active {
   background: var(--gui-color-1);
   color: var(--gui-accent-text-accessible);
-  font-weight: 500;
+  font-weight: 510;
 }
 .sidebar-bottom {
   margin-top: auto;
   padding-top: 48px;
 }
 .sidebar-bottom > p {
-  font-weight: 500;
+  font-weight: 510;
   font-size: var(--gui-text-xs);
   margin-bottom: 8px;
 }
@@ -226,7 +226,7 @@ a {
   color: var(--muted-foreground);
 }
 .demo-banner strong {
-  font-weight: 500;
+  font-weight: 510;
   color: var(--foreground);
   display: block;
   margin-bottom: 4px;
@@ -315,7 +315,7 @@ a {
   box-shadow: var(--gui-shadow-m);
   font-family: var(--font-interface);
   font-size: var(--gui-text-xxs);
-  font-weight: 700;
+  font-weight: 590;
 }
 .job-map-marker::after {
   content: "";
@@ -363,7 +363,7 @@ a {
   padding-right: 18px;
   color: var(--popover-foreground);
   font-size: var(--gui-text-s);
-  font-weight: 600;
+  font-weight: 590;
 }
 .job-map-popup-title:hover {
   color: var(--gui-link);
@@ -375,7 +375,7 @@ a {
 .job-map-popup-link {
   margin-top: 4px;
   color: var(--gui-link);
-  font-weight: 600;
+  font-weight: 590;
 }
 .result-count {
   margin-left: auto;
@@ -719,7 +719,7 @@ code {
   color: var(--gui-color-1);
 }
 .dashboard-info strong {
-  font-weight: 600;
+  font-weight: 590;
 }
 .dashboard-info p {
   color: var(--muted-foreground);
@@ -751,7 +751,7 @@ code {
 .metric-value {
   font-size: var(--gui-text-l);
   line-height: var(--gui-leading-l);
-  font-weight: 600;
+  font-weight: 590;
   letter-spacing: var(--gui-tracking-s);
   font-variant-numeric: tabular-nums;
   margin-top: 8px;
@@ -762,7 +762,7 @@ code {
   align-items: center;
   gap: 8px;
   font-size: var(--gui-text-xs);
-  font-weight: 500;
+  font-weight: 510;
 }
 .metric-detail,
 .chart-heading p {
@@ -873,7 +873,7 @@ code {
   white-space: nowrap;
 }
 .documents-table th {
-  font-weight: 500;
+  font-weight: 510;
 }
 .documents-table tbody tr {
   box-shadow: var(--gui-divider-top-shadow);
@@ -901,7 +901,7 @@ code {
 .table-pagination > span {
   margin-right: 8px;
   color: var(--foreground);
-  font-weight: 500;
+  font-weight: 510;
 }
 .table-empty {
   text-align: center;

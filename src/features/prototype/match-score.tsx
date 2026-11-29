@@ -1,8 +1,9 @@
+/** Match Score is an LLM assessment of texts, not a probability: show the number without a quality colour. */
 export function MatchScore({ score }: { score: number }) {
-  const band = score >= 80 ? "green" : score >= 60 ? "yellow" : score >= 40 ? "orange" : "red";
   return (
-    <span className="match-score" data-score-band={band}>
-      Match Score: {score}%
+    <span className="match-score">
+      <span className="match-score-value">{score}</span>
+      <span className="match-score-label">Match Score · ocena tekstów</span>
     </span>
   );
 }

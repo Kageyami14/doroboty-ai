@@ -1,4 +1,6 @@
 import { HashRouter, Routes, Route, Navigate } from "react-router";
+import { AppErrorBoundary } from "@/components/app-error-boundary";
+import { EmployerCandidates } from "./employer-candidates";
 import { PrototypeProvider } from "./store";
 import { Shell, NotFound } from "./shell";
 import HomePage from "./home";
@@ -121,7 +123,7 @@ function AppRoutes() {
           path="app/kandydaci"
           element={
             <RequireRole role="employer">
-              <ApplicationsPage employer />
+              <EmployerCandidates />
             </RequireRole>
           }
         />
@@ -149,10 +151,12 @@ function AppRoutes() {
 }
 export function App() {
   return (
-    <PrototypeProvider>
-      <HashRouter>
-        <AppRoutes />
-      </HashRouter>
-    </PrototypeProvider>
+    <AppErrorBoundary>
+      <PrototypeProvider>
+        <HashRouter>
+          <AppRoutes />
+        </HashRouter>
+      </PrototypeProvider>
+    </AppErrorBoundary>
   );
 }

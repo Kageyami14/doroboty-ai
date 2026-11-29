@@ -1,5 +1,7 @@
 # DoRoboty.ai — AIPH3 prototype
 
+**Visual direction of this fork:** Precyzja AI-native (dark), decided by Jan on 17 Nov 2026 — read [docs/design-system/PRECISION.md](docs/design-system/PRECISION.md) before UI work. The Poster People kit below is kept as an immutable reference and its checks still run, but it is no longer the visual target of this fork.
+
 A frontend-only job marketplace for participants to extend and test. Built with React, TypeScript and Vite, using Base UI components. The required visual direction for new and changed screens is the accepted Poster People design system.
 
 ## Design system — start here for UI work

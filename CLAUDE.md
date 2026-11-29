@@ -1,5 +1,7 @@
 @AGENTS.md
 
+**Visual direction of this fork:** Precyzja AI-native (dark), decided by Jan on 17 Nov 2026 — read [docs/design-system/PRECISION.md](docs/design-system/PRECISION.md) before UI work. The Poster People kit below is kept as an immutable reference and its checks still run, but it is no longer the visual target of this fork.
+
 Start with npm ci and npm run dev. Do not infer work from historical course material. Keep durable task notes in docs/tasks and review the actual diff before claiming completion.
 
 ## UI work is based on the local design system

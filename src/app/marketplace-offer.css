@@ -23,7 +23,7 @@
 .pp-offer-hero {
   grid-area: hero;
   background: var(--pp-surface);
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: var(--pp-radius-large);
   padding: 32px 36px 0;
   min-width: 0;
@@ -39,7 +39,7 @@
   gap: 7px;
   align-items: center;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 510;
   line-height: 1.3;
 }
 .pp-offer-company-link:hover {
@@ -58,8 +58,8 @@
 .pp-offer-category {
   margin-left: auto;
   font-size: 13px;
-  border: 1px solid var(--pp-ink);
-  border-radius: 999px;
+  border: 1px solid var(--pp-line);
+  border-radius: 12px;
   padding: 7px 12px;
   white-space: nowrap;
   background: var(--pp-paper);
@@ -104,7 +104,7 @@
   font-size: 12px;
   border: 1px solid var(--pp-line);
   padding: 5px 10px;
-  border-radius: 999px;
+  border-radius: 12px;
   color: var(--pp-muted);
 }
 .pp-offer-hero-bottom {
@@ -124,14 +124,14 @@
   min-width: 0;
 }
 .pp-offer-action-card {
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: var(--pp-radius-large);
   background: var(--pp-surface);
   overflow: hidden;
 }
 .pp-offer-pay {
   padding: 28px 26px 25px;
-  border-bottom: 1px solid var(--pp-ink);
+  border-bottom: 1px solid var(--pp-line);
 }
 .pp-offer-eyebrow {
   font-size: 12px;
@@ -169,7 +169,7 @@
 .pp-offer-terms dd {
   margin: 0;
   text-align: right;
-  font-weight: 500;
+  font-weight: 510;
 }
 .pp-offer-actions {
   padding: 0 26px 24px;
@@ -184,7 +184,7 @@
 .pp-offer-description {
   grid-area: description;
   min-width: 0;
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: var(--pp-radius-large);
   overflow: hidden;
   background: var(--pp-surface);
@@ -194,7 +194,7 @@
   gap: 30px;
   align-items: center;
   padding: 0 36px;
-  border-bottom: 1px solid var(--pp-ink);
+  border-bottom: 1px solid var(--pp-line);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -212,7 +212,7 @@
   right: 0;
   height: 4px;
   background: var(--pp-action);
-  border-radius: 3px 3px 0 0;
+  border-radius: 4px 3px 0 0;
 }
 .pp-offer-section-nav a:hover {
   text-decoration: underline;
@@ -230,13 +230,13 @@
   padding-top: 32px;
 }
 .pp-offer-section h2 {
-  font-size: 36px;
+  font-size: 24px;
   line-height: 1.12;
   letter-spacing: -1px;
   margin: 0 0 22px;
 }
 .pp-offer-section h3 {
-  font-size: 27px;
+  font-size: 24px;
   letter-spacing: -0.6px;
   line-height: 1.2;
   margin: 28px 0 15px;
@@ -249,7 +249,7 @@
 .pp-offer-employer {
   grid-area: employer;
   background: var(--pp-surface);
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: var(--pp-radius-large);
   padding: 30px 36px;
   scroll-margin-top: 28px;
@@ -265,7 +265,7 @@
   margin: 0 0 4px;
 }
 .pp-employer-top h2 {
-  font-size: 34px;
+  font-size: 24px;
   line-height: 1.2;
   letter-spacing: -0.8px;
   overflow-wrap: anywhere;
@@ -298,7 +298,7 @@
   margin-bottom: 24px;
 }
 .pp-offer-related-heading h2 {
-  font-size: 38px;
+  font-size: 24px;
   line-height: 1.2;
   letter-spacing: -1px;
 }
@@ -419,7 +419,7 @@
     padding: 28px 23px;
   }
   .pp-offer-section h2 {
-    font-size: 32px;
+    font-size: 24px;
   }
   .pp-offer-section p {
     font-size: 14px;
@@ -440,7 +440,7 @@
     grid-template-columns: 65px minmax(0, 1fr) 228px;
   }
   .pp-offer-related-heading h2 {
-    font-size: 34px;
+    font-size: 24px;
   }
   .pp-offer-related-heading > a {
     font-size: 11px;
@@ -549,7 +549,7 @@
     padding: 28px 23px 30px;
   }
   .pp-offer-section h2 {
-    font-size: 33px;
+    font-size: 24px;
     margin-bottom: 19px;
     letter-spacing: -0.7px;
   }
@@ -558,7 +558,7 @@
     line-height: 1.8;
   }
   .pp-offer-section h3 {
-    font-size: 26px;
+    font-size: 24px;
     line-height: 1.2;
     margin: 26px 0 16px;
   }
@@ -570,7 +570,7 @@
     padding: 25px 23px;
   }
   .pp-employer-top h2 {
-    font-size: 31px;
+    font-size: 24px;
   }
   .pp-employer-copy {
     grid-template-columns: 1fr 90px;
@@ -595,7 +595,7 @@
     margin-bottom: 21px;
   }
   .pp-offer-related-heading h2 {
-    font-size: 35px;
+    font-size: 24px;
     max-width: 320px;
     line-height: 1.1;
   }

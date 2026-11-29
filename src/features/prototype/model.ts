@@ -2,6 +2,14 @@ import { z } from "zod";
 import marketplace from "./data/marketplace.json" with { type: "json" };
 import people from "./data/people.json" with { type: "json" };
 import type { JobWithCompany } from "@/features/jobs/types";
+import {
+  cleanAnswers,
+  contributionAnswersSchema,
+  contributionQuestions,
+  contributionRecordSchema,
+  contributionSignal,
+  type ContributionAnswers,
+} from "./contribution";
 
 const id = z
   .string()
@@ -72,6 +80,8 @@ const personSchema = profileSchema.extend({
   cv: text,
   exampleScore: z.number().int().min(0).max(100),
   exampleSummary: text,
+  /** Latest optional contribution answers, reused for the next application. */
+  contributionAnswers: contributionAnswersSchema.optional(),
 });
 export const stages = [
   "submitted",
@@ -122,6 +132,8 @@ const applicationSchema = z.object({
     .array(z.object({ stage: z.enum(stages), at: z.iso.datetime(), note: text }))
     .min(1)
     .max(30),
+  /** Optional contribution questions: shown elements, candidate answers and grouping before/after. */
+  contribution: contributionRecordSchema.optional(),
 });
 const draftSchema = z.object({
   candidateId: id,
@@ -129,6 +141,7 @@ const draftSchema = z.object({
   notes: text,
   generated: text,
   answer: text,
+  contribution: contributionAnswersSchema.optional(),
 });
 export const stateSchema = z
   .object({
@@ -201,7 +214,14 @@ export type Action =
   | { type: "select_person"; id: string | null }
   | { type: "profile"; value: z.infer<typeof profileSchema> }
   | { type: "toggle_saved"; jobId: string }
-  | { type: "draft"; jobId: string; notes: string; generated: string; answer: string }
+  | {
+      type: "draft";
+      jobId: string;
+      notes: string;
+      generated: string;
+      answer: string;
+      contribution?: ContributionAnswers;
+    }
   | {
       type: "submit";
       jobId: string;
@@ -209,11 +229,52 @@ export type Action =
       generated: string;
       answer: string;
       consent: boolean;
+      contribution?: ContributionAnswers;
     }
   | { type: "stage"; applicationId: string; stage: Stage; note: string }
   | { type: "withdraw"; applicationId: string }
   | { type: "publish"; job: z.infer<typeof jobSchema> }
   | { type: "company"; name: string; description: string };
+
+/** Synthetic example applications based on case interviews C2–C4 (fictional). */
+const contributionSeeds: {
+  id: string;
+  candidateId: string;
+  at: string;
+  answer: string;
+  answers: ContributionAnswers;
+}[] = [
+  {
+    id: "application-example-bartek",
+    candidateId: "candidate-bartek",
+    at: "2026-11-03T08:30:00.000Z",
+    answer:
+      "Uzgadniałem kryteria i kolejność wdrożeń dwóch inicjatyw AI z właścicielami zespołów; decyzja budżetowa należała do sponsora. Mam notatkę o kolejności inicjatyw i o tym, dlaczego nie uruchamialiśmy wszystkiego naraz.",
+    answers: {},
+  },
+  {
+    id: "application-example-ola",
+    candidateId: "candidate-ola",
+    at: "2026-11-03T11:15:00.000Z",
+    answer:
+      "W zespole obsługi klienta zmieniłam przygotowanie odpowiedzi i kategoryzację wiadomości. Projekt prowadził lider zespołu, który może potwierdzić mój zakres.",
+    answers: {
+      effect:
+        "Skrócił się czas przygotowania odpowiedzi; zbieraliśmy dane o użyciu i rozmawialiśmy z zespołem.",
+      outside:
+        "Nie pisałam modeli i nie zmieniałam pracy całej organizacji, tylko jednego zespołu.",
+      material: "Notatka przed i po oraz opis adopcji w jednym zespole, bez danych klientów.",
+    },
+  },
+  {
+    id: "application-example-natalia",
+    candidateId: "candidate-natalia",
+    at: "2026-11-04T16:40:00.000Z",
+    answer:
+      "Pracowałam przy projekcie wyszukiwania w dokumentach. Przygotowywałam demo, prezentację i część promptów.",
+    answers: { others: "Pipeline przygotowywała inna osoba." },
+  },
+];
 
 export function initialState(): State {
   const state = stateSchema.parse({
@@ -244,6 +305,33 @@ export function initialState(): State {
     stage: "submitted",
     events: [{ stage: "submitted", at: "2026-11-02T09:00:00.000Z", note: "" }],
   });
+  for (const seed of contributionSeeds) {
+    const person = state.people.find((x) => x.id === seed.candidateId)!;
+    const asked = contributionQuestions(seed.answer, job.category).map((q) => q.element);
+    state.applications.push({
+      id: seed.id,
+      candidateId: person.id,
+      jobId: job.id,
+      companyId: job.companyId,
+      jobTitle: job.title,
+      candidateName: person.name,
+      cv: person.cv,
+      answer: seed.answer,
+      sourceNotes: "",
+      generatedAnswer: "",
+      score: person.exampleScore,
+      summary: person.exampleSummary,
+      stage: "submitted",
+      events: [{ stage: "submitted", at: seed.at, note: "" }],
+      contribution: {
+        asked,
+        answers: seed.answers,
+        groupBefore: contributionSignal(seed.answer).group,
+        groupAfter: contributionSignal(seed.answer, seed.answers).group,
+      },
+    });
+    if (Object.keys(seed.answers).length) person.contributionAnswers = { ...seed.answers };
+  }
   return stateSchema.parse(state);
 }
 export function publishedJobs(state: State): JobWithCompany[] {
@@ -288,7 +376,13 @@ export function transition(
     else s.saved.push({ candidateId: p.id, jobId: action.jobId });
   } else if (action.type === "draft") {
     const p = candidate();
-    const draft = draftSchema.parse({ candidateId: p.id, ...action });
+    const { contribution, ...rest } = action;
+    const answers = cleanAnswers(contribution ?? {});
+    const draft = draftSchema.parse({
+      candidateId: p.id,
+      ...rest,
+      ...(Object.keys(answers).length ? { contribution: answers } : {}),
+    });
     s.drafts = s.drafts.filter((x) => !(x.candidateId === p.id && x.jobId === action.jobId));
     s.drafts.push(draft);
   } else if (action.type === "submit") {
@@ -298,6 +392,21 @@ export function transition(
     if (!action.consent) fail("Zatwierdź treść i zgodę na przesłanie aplikacji.");
     if (s.applications.some((x) => x.candidateId === p.id && x.jobId === job.id))
       fail("Aplikacja na tę ofertę została już wysłana.");
+    const asked = contributionQuestions(action.answer, job.category).map((q) => q.element);
+    const given = cleanAnswers(action.contribution ?? {});
+    const answers = Object.fromEntries(
+      Object.entries(given).filter(([key]) => asked.includes(key as (typeof asked)[number])),
+    ) as ContributionAnswers;
+    const contribution = asked.length
+      ? {
+          asked,
+          answers,
+          groupBefore: contributionSignal(action.answer).group,
+          groupAfter: contributionSignal(action.answer, answers).group,
+        }
+      : undefined;
+    if (Object.keys(answers).length)
+      p.contributionAnswers = { ...(p.contributionAnswers ?? {}), ...answers };
     s.applications.push(
       applicationSchema.parse({
         id: newId,
@@ -314,6 +423,7 @@ export function transition(
         summary: p.exampleSummary,
         stage: "submitted",
         events: [{ stage: "submitted", at: now, note: "" }],
+        ...(contribution ? { contribution } : {}),
       }),
     );
     s.drafts = s.drafts.filter((x) => !(x.candidateId === p.id && x.jobId === job.id));

@@ -33,11 +33,11 @@
 
 /* Selected navigation stays visibly selected during hover. */
 :where(.nav-active, .pp-category-tab.pp-selected, .pp-view-link[aria-current="page"]) {
-  --control-hover-bg: var(--gui-neutral-9);
-  --control-hover-text: white;
+  --control-hover-bg: rgba(255, 255, 255, 0.06);
+  --control-hover-text: var(--text-primary);
 }
 /* Preserve the checked checkbox treatment rather than replacing it with a quiet action. */
 [role="checkbox"][aria-checked="true"] {
-  --control-hover-bg: var(--gui-neutral-9);
-  --control-hover-text: white;
+  --control-hover-bg: #6f7ad8;
+  --control-hover-text: var(--text-primary);
 }

@@ -1,0 +1,377 @@
+/* Precyzja AI-native components shared across screens (docs/design-system/PRECISION.md). */
+body {
+  background: var(--bg-app);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: rgba(94, 106, 210, 0.4);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+/* Category = 8px dot + name; the colour carries meaning, never a background. */
+.category-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.category-label::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  background: var(--text-quaternary);
+}
+.category-label[data-category="build"]::before {
+  background: var(--cat-build);
+}
+.category-label[data-category="apply"]::before {
+  background: var(--cat-apply);
+}
+.category-label[data-category="lead"]::before {
+  background: var(--cat-lead);
+}
+.pp-category-tab.pp-selected[data-category="build"] {
+  box-shadow: inset 0 -2px 0 var(--cat-build);
+}
+.pp-category-tab.pp-selected[data-category="apply"] {
+  box-shadow: inset 0 -2px 0 var(--cat-apply);
+}
+.pp-category-tab.pp-selected[data-category="lead"] {
+  box-shadow: inset 0 -2px 0 var(--cat-lead);
+}
+
+/* Employer · Kandydaci (pattern „Panel pracodawcy: Aplikacje”). */
+.candidates-header {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.candidates-header p {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 24px;
+  letter-spacing: -0.165px;
+  color: var(--text-primary);
+}
+.candidates-header p span {
+  color: var(--text-tertiary);
+}
+.candidates-jobs,
+.candidates-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 24px;
+}
+.candidates-job,
+.candidates-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 510;
+  color: var(--text-tertiary);
+  background: transparent;
+  cursor: pointer;
+}
+.candidates-job:hover,
+.candidates-tab:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.candidates-job[aria-pressed="true"] {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.candidates-tabs {
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.candidates-tab {
+  padding: 0 0 10px;
+  min-height: 36px;
+  border-radius: 0;
+}
+.candidates-tab:hover {
+  background: transparent;
+}
+.candidates-tab[aria-pressed="true"] {
+  color: var(--text-primary);
+  box-shadow: inset 0 -2px 0 var(--accent-indigo);
+}
+.candidates-count {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.candidates-funnel {
+  margin-top: 24px;
+  padding: 24px;
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+  gap: 24px;
+}
+.candidates-funnel-label h2 {
+  font-size: 17px;
+  line-height: 1.4;
+  letter-spacing: -0.2px;
+}
+.candidates-funnel-label p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.candidates-funnel dl {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.candidates-funnel dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 0 16px;
+  border-left: 1px solid var(--line-column);
+}
+.candidates-funnel dt {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+.candidates-funnel dd {
+  font-size: clamp(32px, 2.8vw, 40px);
+  font-weight: 510;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.candidates-bar {
+  order: -1;
+  display: block;
+  max-width: 140px;
+  height: 3px;
+  margin-top: 6px;
+  border-radius: 9999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+.candidates-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent-indigo);
+}
+.candidates-note {
+  grid-column: 1 / -1;
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-tertiary);
+}
+.candidates-funnel .candidates-note {
+  margin-top: 0;
+}
+.candidates-layout {
+  display: grid;
+  grid-template-columns: minmax(360px, 1fr) minmax(340px, 420px);
+  gap: 24px;
+  margin-top: 24px;
+  align-items: start;
+}
+.candidates-group + .candidates-group {
+  margin-top: 32px;
+}
+.candidates-group h3 {
+  font-size: 13px;
+  font-weight: 510;
+  color: var(--text-primary);
+  letter-spacing: 0;
+}
+.candidates-group h3 span {
+  margin-left: 6px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+}
+.candidates-group-help {
+  margin: 4px 0 12px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+.candidates-group ul {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-panel);
+  overflow: hidden;
+}
+.candidates-group li + li {
+  border-top: 1px solid var(--line-subtle);
+}
+.candidates-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+}
+.candidates-row:hover {
+  background: var(--bg-hover);
+}
+.candidates-row[aria-current="true"] {
+  background: var(--bg-hover);
+  box-shadow: inset 2px 0 0 var(--accent-indigo);
+}
+.candidates-row:focus-visible {
+  outline: 2px solid var(--accent-indigo);
+  outline-offset: -2px;
+}
+.candidates-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 510;
+}
+.candidates-avatar-lg {
+  width: 40px;
+  height: 40px;
+  font-size: 13px;
+}
+.candidates-row-main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.candidates-name {
+  font-size: 15px;
+  font-weight: 510;
+  color: var(--text-primary);
+}
+.candidates-reason {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-tertiary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.candidates-score {
+  font-size: 15px;
+  font-weight: 510;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.candidates-panel {
+  position: sticky;
+  top: 24px;
+  padding: 24px;
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.candidates-panel-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.candidates-panel-head h2 {
+  font-size: 17px;
+  line-height: 1.4;
+  letter-spacing: -0.2px;
+}
+.candidates-panel-head p {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+.candidates-panel-section {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-subtle);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.candidates-panel-section h3 {
+  font-size: 12px;
+  font-weight: 510;
+  color: var(--text-tertiary);
+  letter-spacing: 0;
+  margin-bottom: 6px;
+}
+.candidates-panel-section .contribution-list {
+  margin-top: 12px;
+}
+.candidates-match-value {
+  font-size: 40px;
+  font-weight: 510;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.candidates-match-label {
+  margin: 6px 0 8px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+.candidates-match p:last-child {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+.candidates-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.candidates-status {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+@media (max-width: 1100px) {
+  .candidates-funnel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .candidates-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .candidates-panel {
+    position: static;
+  }
+}
+@media (max-width: 767px) {
+  .candidates-funnel dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+  .candidates-funnel dl > div:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .candidates-funnel dd {
+    font-size: 32px;
+  }
+}

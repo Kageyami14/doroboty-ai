@@ -32,7 +32,11 @@ export function ApplicationOfferPreview({ job }: { job: JobWithCompany }) {
         </div>
         <div>
           <dt>Kategoria</dt>
-          <dd>{categoryLabels[job.category]}</dd>
+          <dd>
+            <span className="category-label" data-category={job.category}>
+              {categoryLabels[job.category]}
+            </span>
+          </dd>
         </div>
       </dl>
       <p className="application-offer-summary">{job.summary}</p>

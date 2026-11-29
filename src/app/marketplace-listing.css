@@ -1,36 +1,23 @@
 /* Extracted from the accepted prototype. See CHANGES.md and provenance.json. */
 .pp-intro-section {
-  border-bottom: 1px solid var(--pp-ink);
+  border-bottom: 1px solid var(--pp-line);
 }
 .pp-intro-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   min-height: 250px;
   gap: 40px;
   padding: 20px 0;
 }
 .pp-intro-copy h1 {
-  font-size: 72px;
-  line-height: 1.02;
-  letter-spacing: -2.5px;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -1.4px;
 }
+/* Two-tone heading (Precyzja): thesis in primary, continuation in tertiary. */
 .pp-intro-copy h1 span {
-  position: relative;
-  display: inline-block;
-  isolation: isolate;
-}
-.pp-intro-copy h1 span:before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: -5px;
-  right: -8px;
-  bottom: 2px;
-  height: 20px;
-  border-radius: 8px;
-  background: var(--pp-action);
-  transform: rotate(-1deg);
+  color: var(--text-tertiary);
 }
 .pp-intro-copy p {
   color: var(--pp-muted);
@@ -73,12 +60,12 @@
   gap: 12px;
 }
 .pp-results-title h2 {
-  font-size: 32px;
+  font-size: 24px;
   letter-spacing: -1px;
   line-height: 1.2;
 }
 .pp-results-title > span {
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: var(--pp-radius-small);
   padding: 0 7px;
   min-height: 26px;
@@ -143,12 +130,6 @@
     line-height: 1.04;
     letter-spacing: -2px;
   }
-  .pp-intro-copy h1 span:before {
-    height: 13px;
-    bottom: 1px;
-    left: -2px;
-    right: -4px;
-  }
   .pp-intro-copy p {
     grid-column: 1;
     font-size: 12px;
@@ -172,7 +153,7 @@
     margin-bottom: 16px;
   }
   .pp-results-title h2 {
-    font-size: 30px;
+    font-size: 24px;
     letter-spacing: -0.8px;
   }
   .pp-results-title {

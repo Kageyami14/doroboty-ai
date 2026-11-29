@@ -99,6 +99,11 @@ export function SettingsPage() {
           Wybór osoby zastępuje logowanie. Propozycje AI, Match Score i podsumowania odtwarzają
           przygotowany scenariusz; nie oceniają kompetencji. Używaj przykładowych danych i CV.
         </p>
+        <h3>Zgłaszanie problemów</h3>
+        <p>
+          Jeśli coś nie działa, napisz w wątku prototypu na Circle (AI Prototype Arena). Podaj
+          ekran, wykonaną czynność i przeglądarkę. Nie dołączaj prawdziwych danych osobowych.
+        </p>
       </section>
       <ConfirmDialog
         open={pending !== null}

@@ -101,7 +101,7 @@ function AlertDialogTitle({
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
       className={cn(
-        "font-ui text-[length:var(--gui-text-m)] leading-[var(--gui-leading-m)] font-medium tracking-[var(--gui-tracking-m)] sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
+        "font-ui text-[length:var(--gui-text-m)] leading-[var(--gui-leading-m)] font-[510] tracking-[var(--gui-tracking-m)] sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
         className,
       )}
       {...props}

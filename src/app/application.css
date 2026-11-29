@@ -44,17 +44,17 @@
   gap: 12px;
   margin-bottom: 20px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 590;
   overflow-wrap: anywhere;
 }
 .application-company [data-company-logo] {
   width: 44px;
   height: 44px;
-  border: 1px solid var(--gui-edge);
-  border-radius: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
 }
 .application-offer h2 {
-  font-size: 28px;
+  font-size: 24px;
   line-height: 1.12;
   letter-spacing: -0.7px;
   margin-bottom: 14px;
@@ -117,7 +117,7 @@
   align-items: center;
   gap: 12px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 590;
   padding: 12px 0;
   list-style: none;
   cursor: pointer;
@@ -145,8 +145,8 @@
   overflow-wrap: anywhere;
 }
 .application-description [data-job-description] h3 {
-  font-size: 24px;
-  font-weight: 400;
+  font-size: 17px;
+  font-weight: 510;
 }
 .application-form {
   display: grid;
@@ -171,7 +171,7 @@
   padding-block: 24px;
 }
 .application-form-section h3 {
-  font-size: 26px;
+  font-size: 24px;
   margin-bottom: 8px;
 }
 .application-form-section > .cv-attachment {
@@ -267,7 +267,7 @@
     font-size: 13px;
   }
   .application-offer h2 {
-    font-size: 26px;
+    font-size: 24px;
   }
   .application-pay .pp-salary-tag {
     font-size: 20px;
@@ -298,4 +298,91 @@
 .application-actions .application-send:disabled {
   background: var(--gui-color-1);
   color: var(--gui-text);
+}
+
+/* Optional contribution questions (I06): native disclosure inside the form sheet. */
+.application-contribution-details summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+  list-style: none;
+  cursor: pointer;
+}
+.application-contribution-details summary::-webkit-details-marker {
+  display: none;
+}
+.application-contribution-details summary:hover {
+  background: var(--gui-color-1-transparent);
+}
+.application-contribution-details summary:focus-visible {
+  outline: 2px solid var(--gui-focus);
+  outline-offset: 4px;
+}
+.application-contribution-details summary svg {
+  flex-shrink: 0;
+}
+.application-contribution-details[open] summary svg {
+  transform: rotate(180deg);
+}
+.application-contribution-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 590;
+}
+.application-contribution-count {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--gui-text-muted);
+}
+.application-contribution-body {
+  display: grid;
+  gap: 18px;
+  padding-top: 16px;
+}
+.application-contribution-tip {
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 12px 14px;
+  border: 1px solid var(--pp-line);
+  border-radius: 12px;
+  background: var(--gui-color-1-transparent);
+}
+.application-contribution-question {
+  display: grid;
+  gap: 6px;
+}
+.application-contribution-question label {
+  font-size: 14px;
+  font-weight: 590;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.application-contribution-question textarea {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.application-contribution-preview h4 {
+  font-size: 14px;
+  font-weight: 590;
+  margin-bottom: 8px;
+}
+.application-contribution-preview dl,
+.contribution-list {
+  display: grid;
+  gap: 10px;
+}
+.application-contribution-preview dt,
+.contribution-list dt {
+  font-size: 12px;
+  font-weight: 510;
+  color: var(--text-tertiary);
+}
+.application-contribution-preview dd,
+.contribution-list dd {
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
