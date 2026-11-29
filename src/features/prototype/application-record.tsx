@@ -49,7 +49,7 @@ export function ApplicationRecord({
   const answers = application.contribution?.answers ?? {};
   const answered = contributionElements.filter((key) => answers[key]?.trim());
   return (
-    <article className="recruiting-record">
+    <article className="recruiting-record ph-no-capture">
       <header className="recruiting-header">
         <nav aria-label="Ścieżka nawigacji" className="record-breadcrumb">
           <BackLink to={candidate ? "/app/aplikacje" : "/app/kandydaci"}>

@@ -16,11 +16,16 @@ Owner: Jan Kuć. Host: Netlify, Free plan (budget 0 zł). Audience: AIPH3 partic
 
 ## 3. Publish on Netlify
 
-- First time: sign in to Netlify, open https://app.netlify.com/drop and drag the `dist` folder (not the project folder). Rename the project in Project configuration if you want a readable `*.netlify.app` address.
-- Next releases: open the project in Netlify → Deploys → drag the new `dist` folder onto the production deploy drop area. Drag-and-drop updates are published to production immediately.
-- No environment variables, secrets, redirects or build settings are needed: the app is static and uses hash routes (`/#/...`).
+Netlify project `doroboty-ai-4jcy` (team "Jan Kuć's team") is connected to GitHub `Kageyami14/doroboty-ai` since 29 Nov 2026. Address: https://doroboty-ai-4jcy.netlify.app
 
-Free plan budget (Netlify docs, checked 29 Nov 2026): 300 credits per month, hard cap. A successful production deploy costs 15 credits, bandwidth 20 credits per GB, web requests 2 credits per 10,000; rollbacks are free. When credits run out every project is paused ("Site not available") until the next cycle. `dist/` is about 15 MB (13 MB company logos), so keep production deploys to about 10 per month and check Usage in Netlify before a course session.
+- **Every push to `main` builds and publishes to production automatically.** Netlify runs `npm run build` on Node 24 (from `.nvmrc`) and publishes only `dist/`. A failed build never publishes; the previous version stays live.
+- Pull requests get a Deploy Preview. Visibility: production is public, Deploy Previews are private to the Netlify team.
+- To push a commit without deploying (for example docs only), put `[skip netlify]` in the commit message. It saves 15 credits.
+- Check the result in Netlify → doroboty-ai-4jcy → Activity: the production deploy shows the commit SHA it was built from.
+- Environment variables (Netlify → Project configuration → Environment variables, production context): `VITE_PUBLIC_POSTHOG_KEY` (PostHog project token, public by design) and optionally `VITE_PUBLIC_POSTHOG_HOST` (default `https://eu.i.posthog.com`; US projects use `https://us.i.posthog.com`). They are read at build time, so a change needs a new deploy. Without the token the build sends no analytics (FEATURES.md SYS-03). No secrets, redirects or `netlify.toml` are needed: the app is static and uses hash routes (`/#/...`). Build settings live in the Netlify UI.
+- Netlify Drop (dragging `dist/`) is no longer the release path for this project.
+
+Free plan budget (Netlify docs, checked 29 Nov 2026): 300 credits per month, hard cap. A successful production deploy costs 15 credits, bandwidth 20 credits per GB, web requests 2 credits per 10,000; rollbacks are free. When credits run out every project is paused ("Site not available") until the next cycle. `dist/` is about 15 MB (13 MB company logos), so keep production deploys (pushes to `main` without `[skip netlify]`) to about 10 per month and check Usage in Netlify before a course session.
 
 ## 4. Smoke test right after publishing (5–10 minutes)
 
@@ -38,7 +43,7 @@ Roll back immediately if the page is blank, shows "Coś poszło nie tak" on a ma
 
 ## 5. Roll back
 
-Netlify → project → Deploys → open the previous successful production deploy → **Publish deploy**. This is instantaneous, does not rebuild and costs no credits. Repeat the smoke test.
+Netlify → project → Deploys → open the previous successful production deploy → **Publish deploy**. This is instantaneous, does not rebuild and costs no credits. Publishing an older deploy may lock auto publishing: after the fix is pushed, check Deploys and unlock auto publishing if it is locked. Repeat the smoke test.
 
 Data: viewers' browser saves stay in place. An older version reads newer saves but ignores fields it does not know (for example optional contribution answers) and drops them on the next save. Viewers who need them should export first.
 

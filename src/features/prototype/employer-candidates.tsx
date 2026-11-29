@@ -189,7 +189,7 @@ export function EmployerCandidates() {
           );
         })}
       </div>
-      <div className="candidates-layout">
+      <div className="candidates-layout ph-no-capture">
         <div className="candidates-list">
           {visible.length === 0 ? (
             <Empty>W tej zakładce nie ma zgłoszeń.</Empty>
