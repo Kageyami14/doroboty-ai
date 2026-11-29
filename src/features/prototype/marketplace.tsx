@@ -1,5 +1,6 @@
 import { Link, useLocation, useParams, useSearchParams } from "react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { usePostHog } from "@posthog/react";
 import { ArrowUpRight, Users, MapPin, BriefcaseBusiness, Bookmark } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Search, ArrowRight, Monitor, X } from "lucide-react";
@@ -25,6 +26,10 @@ import { usePrototype } from "./store";
 import { currentPerson, publishedJobs } from "./model";
 import { NotFound } from "./shell";
 import { cn } from "@/lib/utils";
+
+const posthogConfigured =
+  Boolean(import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN) &&
+  Boolean(import.meta.env.VITE_PUBLIC_POSTHOG_HOST);
 
 function LocalMap({ jobs }: { jobs: JobWithCompany[] }) {
   const [selected, setSelected] = useState<string | null>(null);
@@ -97,6 +102,7 @@ function LocalMap({ jobs }: { jobs: JobWithCompany[] }) {
 }
 export function JobsPage() {
   const { state } = usePrototype();
+  const posthog = usePostHog();
   const person = currentPerson(state);
   const [params, setParams] = useSearchParams();
   const filters = parseJobFilters(Object.fromEntries(params));
@@ -146,6 +152,12 @@ export function JobsPage() {
       else next.delete(key);
     }
     setParams(next);
+    if (posthogConfigured)
+      posthog.capture("job_search_submitted", {
+        has_query: Boolean(String(data.get("query") ?? "").trim()),
+        has_location: Boolean(String(data.get("location") ?? "").trim()),
+        result_count: filterJobs(all, parseJobFilters(Object.fromEntries(next))).length,
+      });
   }
   const locations = [...new Set(all.flatMap((x) => x.locations))];
   return (
@@ -328,6 +340,7 @@ export function JobsPage() {
 
 export function JobPage() {
   const { slug } = useParams();
+  const posthog = usePostHog();
   const location = useLocation();
   useEffect(() => {
     const target =
@@ -432,7 +445,13 @@ export function JobPage() {
                     variant="outline"
                     aria-label="Zapisz ofertę"
                     aria-pressed={saved}
-                    onClick={() => run({ type: "toggle_saved", jobId: job.id })}
+                    onClick={() => {
+                      if (run({ type: "toggle_saved", jobId: job.id }) && posthogConfigured)
+                        posthog.capture("job_saved", {
+                          category: job.category,
+                          saved: !saved,
+                        });
+                    }}
                   >
                     <Bookmark className={cn(saved && "fill-current")} />
                     Zapisz ofertę

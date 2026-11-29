@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { usePostHog } from "@posthog/react";
 import { Link, useSearchParams } from "react-router";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/confirm-dialog";
@@ -7,6 +8,10 @@ import { contributionElements, contributionLabels, contributionSignal } from "./
 import { currentPerson, stageLabels, type Application, type Stage } from "./model";
 import { usePrototype } from "./store";
 import { Empty } from "./shell";
+
+const posthogConfigured =
+  Boolean(import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN) &&
+  Boolean(import.meta.env.VITE_PUBLIC_POSTHOG_HOST);
 
 const tabs = [
   { key: "nowe", label: "Nowe", stages: ["submitted", "reviewed"] },
@@ -44,6 +49,7 @@ const nextStep: Partial<Record<Stage, { label: string; path: Stage[] }>> = {
 
 export function EmployerCandidates() {
   const { state, run } = usePrototype();
+  const posthog = usePostHog();
   const person = currentPerson(state)!;
   const [params, setParams] = useSearchParams();
   const [confirmReject, setConfirmReject] = useState(false);
@@ -108,6 +114,12 @@ export function EmployerCandidates() {
     if (!step) return;
     for (const stage of step.path)
       if (!run({ type: "stage", applicationId: application.id, stage, note: "" })) return;
+    if (posthogConfigured)
+      posthog.capture("application_stage_updated", {
+        from_stage: application.stage,
+        to_stage: step.path.at(-1)!,
+        action: "advance",
+      });
     setAnnouncement(
       `${application.candidateName}: ${stageLabels[step.path.at(-1)!]}. Zmiana jest w historii procesu.`,
     );
@@ -316,6 +328,12 @@ export function EmployerCandidates() {
                 if (
                   run({ type: "stage", applicationId: selected.id, stage: "rejected", note: "" })
                 ) {
+                  if (posthogConfigured)
+                    posthog.capture("application_stage_updated", {
+                      from_stage: selected.stage,
+                      to_stage: "rejected",
+                      action: "reject",
+                    });
                   setConfirmReject(false);
                   setAnnouncement(`${selected.candidateName}: proces zakończony.`);
                 }

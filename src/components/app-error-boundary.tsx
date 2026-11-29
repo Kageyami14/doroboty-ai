@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import posthog from "posthog-js";
 import { Button, buttonVariants } from "@/components/ui/button";
 
 interface Props {
@@ -10,7 +11,7 @@ interface State {
 
 /**
  * Last-resort boundary: replaces a blank page after an unexpected render error.
- * Logs only the error type and component stack, never the error message or user text.
+ * The structured log includes only the error type, never the error message or user text.
  * Navigating to another hash route (e.g. settings) clears the error.
  */
 export class AppErrorBoundary extends Component<Props, State> {
@@ -20,6 +21,13 @@ export class AppErrorBoundary extends Component<Props, State> {
   }
   componentDidCatch(error: unknown, info: ErrorInfo) {
     const kind = error instanceof Error ? error.name : typeof error;
+    if (
+      import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN &&
+      import.meta.env.VITE_PUBLIC_POSTHOG_HOST
+    ) {
+      posthog.captureException(error);
+      posthog.logger.error("application_render_failed", { error_type: kind });
+    }
     console.error(`[DoRoboty.ai] Nieoczekiwany błąd aplikacji (${kind})`, info.componentStack);
   }
   componentDidMount() {
